@@ -1,0 +1,49 @@
+
+{
+  "dataset_name": "looqbox",
+  "document": "Relatorio_Tecnico_Desafio_Looqbox.pdf",
+  "questions": [
+    {
+      "id": "Q001",
+      "question": "Como a solução está organizada e qual é a responsabilidade de cada módulo principal?",
+      "expected_answer": "A solução utiliza Python, SQL e Pandas. O main.py orquestra a execução das questões. O módulo src/db/database.py carrega as variáveis de ambiente e cria a conexão SQLAlchemy. O módulo src/db/quests.py concentra as consultas SQL e as transformações de estoque. O arquivo verificacao_tb.py é um script auxiliar para inspecionar colunas e valores distintos das tabelas.",
+      "expected_pages": [2]
+    },
+    {
+      "id": "Q002",
+      "question": "Como são calculados os impactos das movimentações de estoque?",
+      "expected_answer": "Entradas aumentam o saldo com impacto positivo (+quantidade). Vendas reduzem o saldo com impacto negativo (-quantidade). Remanejamentos recebem impacto positivo na implementação entregue. Outros tipos também recebem impacto positivo por padrão. O documento ressalta que as regras de remanejamento e de tipos desconhecidos precisam ser validadas com as regras de negócio.",
+      "expected_pages": [5]
+    },
+    {
+      "id": "Q003",
+      "question": "Qual fórmula é utilizada para reconstruir o estoque diário?",
+      "expected_answer": "O estoque na data D é calculado subtraindo do estoque final de 31/07 a soma dos movimentos líquidos dos dias posteriores à data D até 31/07. O movimento do próprio dia D não é subtraído novamente, pois a implementação considera a posição ao final de cada dia.",
+      "expected_pages": [6]
+    },
+    {
+      "id": "Q004",
+      "question": "Como o sistema trata os dias sem movimentação durante a reconstrução do estoque?",
+      "expected_answer": "O sistema gera um calendário completo para cada combinação de loja e SKU presente na fotografia final. Depois associa as movimentações diárias e preenche com zero os dias sem movimentação.",
+      "expected_pages": [6]
+    },
+    {
+      "id": "Q005",
+      "question": "Quantos registros foram reconstruídos e qual foi o período considerado?",
+      "expected_answer": "Foram reconstruídos 46.360 registros no período de 01/04/2026 a 31/07/2026, correspondente a 122 dias e 380 combinações de loja e SKU.",
+      "expected_pages": [7]
+    },
+    {
+      "id": "Q006",
+      "question": "Quantos registros negativos foram encontrados e por que foram mantidos?",
+      "expected_answer": "Foram identificados 28 registros negativos distribuídos em 6 combinações de loja e SKU. Eles foram mantidos no CSV para não mascarar o resultado. Devem ser investigados, pois podem indicar inconsistências na origem dos dados, movimentos sem saldo anterior, regras de sinal incorretas ou situações operacionais que precisam de confirmação.",
+      "expected_pages": [7, 8]
+    },
+    {
+      "id": "Q007",
+      "question": "Quais premissas e regras de negócio precisam de confirmação antes do uso produtivo?",
+      "expected_answer": "É necessário confirmar se valor_bruto representa o faturamento solicitado ou se existe um campo de valor líquido; verificar a unicidade de num_cupom dentro de ERP e filial; validar os tipos de movimentação, especialmente remanejamentos e ajustes; confirmar se a contagem de 31/07 representa a posição após todos os movimentos do dia; e avaliar se SKUs ausentes da fotografia final também devem participar da reconstrução.",
+      "expected_pages": [9]
+    }
+  ]
+}
