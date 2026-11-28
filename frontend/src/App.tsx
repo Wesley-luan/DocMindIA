@@ -1,19 +1,20 @@
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense, lazy } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import Topbar from './components/Topbar'
-import Dashboard from './pages/Dashboard'
-import Documents from './pages/Documents'
-import Assistant from './pages/Assistant'
-import Login from './pages/Login'
-import Profile from './pages/Profile'
-import Analytics from './pages/Analytics'
-import AboutMe from './pages/AboutMe'
 import { logout, getToken, verifyToken } from './services/authService'
 import { getProfile } from './services/chatService'
 import ErrorBoundary from './components/ErrorBoundary'
 import './App.css'
+
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Documents = lazy(() => import('./pages/Documents'))
+const Assistant = lazy(() => import('./pages/Assistant'))
+const Login = lazy(() => import('./pages/Login'))
+const Profile = lazy(() => import('./pages/Profile'))
+const Analytics = lazy(() => import('./pages/Analytics'))
+const AboutMe = lazy(() => import('./pages/AboutMe'))
 
 interface User {
   email: string
@@ -87,22 +88,28 @@ function ProtectedLayout() {
   )
 }
 
+function LoadingFallback() {
+  return <div className="loading-screen">Carregando...</div>
+}
+
 function App() {
   return (
     <BrowserRouter>
       <ErrorBoundary>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route element={<ProtectedLayout />}>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="documents" element={<Documents />} />
-            <Route path="assistant" element={<Assistant />} />
-            <Route path="profile" element={<Profile />} />
-            <Route path="analytics" element={<Analytics />} />
-            <Route path="about" element={<AboutMe />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
+        <Suspense fallback={<LoadingFallback />}>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route element={<ProtectedLayout />}>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="documents" element={<Documents />} />
+              <Route path="assistant" element={<Assistant />} />
+              <Route path="profile" element={<Profile />} />
+              <Route path="analytics" element={<Analytics />} />
+              <Route path="about" element={<AboutMe />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </Suspense>
       </ErrorBoundary>
     </BrowserRouter>
   )

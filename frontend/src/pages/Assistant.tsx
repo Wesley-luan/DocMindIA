@@ -5,10 +5,7 @@ import { getDocuments } from '../services/documentService'
 import { getConversationMessages, sendMessageStream, sendMultiAgentStream, deleteMessage, deleteConversation } from '../services/chatService'
 import type { Document } from '../types/document'
 import type { ChatSource } from '../types/chat'
-import ReactMarkdown from 'react-markdown'
-import remarkMath from 'remark-math'
-import rehypeKatex from 'rehype-katex'
-import 'katex/dist/katex.min.css'
+import { MathMarkdown } from '../components/MathMarkdown'
 import ConversationHistory from '../components/ConversationHistory'
 
 interface Message {
@@ -479,12 +476,7 @@ function Assistant() {
                     </span>
 
                     <div className={`chat-message ${message.role}`}>
-                      <ReactMarkdown
-                        remarkPlugins={[remarkMath]}
-                        rehypePlugins={[rehypeKatex]}
-                      >
-                        {message.content}
-                      </ReactMarkdown>
+                      <MathMarkdown content={message.content} />
                     </div>
 
                     {message.id && (
