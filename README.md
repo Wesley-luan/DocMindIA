@@ -207,7 +207,7 @@ COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
 
 Desenvolvedor Python com foco em backend, automação e IA aplicada.
 
-- **Atual**: REVIO Tecnologia — Python Pleno (FastAPI, RAG, Elasticsearch, CI/CD Azure DevOps, Docker)
+- **Profissão**: Python Pleno (FastAPI, RAG, Elasticsearch, CI/CD Azure DevOps, Docker)
 - **Formação**: Análise e Desenvolvimento de Sistemas — FATEC São Caetano do Sul
 - **Stack**: Python, FastAPI, Docker, Azure DevOps, Kubernetes (estudo), AWS (estudo), Elasticsearch (estudo)
 
