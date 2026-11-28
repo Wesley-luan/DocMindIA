@@ -40,6 +40,11 @@ test_*.pdf
 holerite_teste.xlsx
 teste.pdf
 
+# Data
+data/
+*.db
+*.sqlite
+
 # Docker
 .docker/
 
